@@ -1,5 +1,8 @@
 # Parked code (not built, not on the live site)
 
+> Dec 2026: /book is live again as a calendar-only page (`src/pages/book.astro`, `GHL.calendarUrl`).
+> `book.astro` below is the old version with the callback form.
+
 Moved here on 19 Nov 2026 to prepare the site for A2P 10DLC review. Astro only builds
 routes from `src/pages/`, so nothing in this folder is published. The full state before
 the change is also in git: `git checkout pre-a2p-forms` (tag).

@@ -62,7 +62,7 @@ Search the project for `TODO(fill-in)`.
 
 **GoHighLevel**
 - [x] Chat widget script: in `src/layouts/Base.astro`, just before `</body>`.
-- The /book page, calendar embed and callback form are parked in `src/parked/` (see its README).
+- /book shows the GHL demo call calendar (`GHL.calendarUrl` in `src/config.ts`). The callback form is still parked in `src/parked/` (see its README).
 
 **Analytics**
 - [ ] Create the site in Plausible and set `PLAUSIBLE_DOMAIN`. Optional goal: `Call Click`.

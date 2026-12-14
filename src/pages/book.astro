@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Beams from '../components/Beams.astro';
+import { SITE, GHL, PILOT } from '../config';
+const tick = '<path d="m5 12 5 5 9-10"/>';
+---
+<Base title="Book a demo call" description={`Pick a time for a short demo call with ${SITE.name}. We'll show you the website and the automatic texts your customers would get.`}>
+  <section class="relative overflow-hidden pt-28 md:pt-36">
+    <Beams />
+    <div class="wrap relative grid gap-10 pb-16 md:grid-cols-[.85fr_1.15fr]">
+      <div>
+        <p class="eyebrow">Book a demo call</p>
+        <h1 class="mt-4 text-4xl md:text-[3.4rem]">See it work. <span class="fade-tail">No pitch deck.</span></h1>
+        <p class="mt-5 text-muted">Pick a time that works between jobs. On the call we will:</p>
+        <ul class="mt-5 space-y-3">
+          {['Ask how calls come in today and when they get missed', 'Show you the text your callers would get', `Answer questions about pricing and the ${PILOT.headline.toLowerCase()}`].map((t) => (
+            <li class="flex gap-3"><span class="check mt-0.5"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" set:html={tick} /></span>{t}</li>
+          ))}
+        </ul>
+        <p class="mt-8 text-[0.95rem] text-muted">Rather talk now? <a class="link font-medium text-text underline" href={`tel:${SITE.phoneHref}`} data-goal="Call Click">Call {SITE.phoneDisplay}</a></p>
+      </div>
+      <div class="card min-h-[40rem] overflow-hidden p-2 md:p-3">
+        {GHL.calendarUrl ? (
+          <>
+            <iframe src={GHL.calendarUrl} title="Pick a time for your demo call" class="block min-h-[40rem] w-full rounded-xl border-0 bg-white" scrolling="no" id="ghl-demo-calendar"></iframe>
+            <script is:inline src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+          </>
+        ) : (
+          <div class="placeholder-slot m-2">
+            <b>TODO: demo call calendar goes here.</b><br />
+            In GHL: Calendars → the demo calendar → Share → copy the booking link. Paste it into <code>GHL.calendarUrl</code> in <code>src/config.ts</code>.
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

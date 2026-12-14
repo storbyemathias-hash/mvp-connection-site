@@ -29,7 +29,12 @@ export const PILOT = {
 export const PLAUSIBLE_DOMAIN = '';
 
 /* The GHL chat widget script lives in src/layouts/Base.astro.
-   The calendar embed and form webhook slots are parked: see src/parked/README.md. */
+   The callback form webhook is parked: see src/parked/README.md. */
+export const GHL = {
+  // TODO(fill-in): demo call calendar. In GHL: Calendars > the demo calendar > Share > copy the
+  // booking link (looks like https://api.leadconnectorhq.com/widget/booking/XXXX). Shown on /book.
+  calendarUrl: '',
+};
 
 export type Plan = {
   name: string;

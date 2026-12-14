@@ -31,9 +31,9 @@ export const PLAUSIBLE_DOMAIN = '';
 /* The GHL chat widget script lives in src/layouts/Base.astro.
    The callback form webhook is parked: see src/parked/README.md. */
 export const GHL = {
-  // TODO(fill-in): demo call calendar. In GHL: Calendars > the demo calendar > Share > copy the
+  // Demo call calendar. In GHL: Calendars > the demo calendar > Share > copy the
   // booking link (looks like https://api.leadconnectorhq.com/widget/booking/XXXX). Shown on /book.
-  calendarUrl: '',
+  calendarUrl: 'https://api.leadconnectorhq.com/widget/bookings/bookwithusdigitalmarketing-a8193dd6-7c38-4f73-8b5d-61fd80d4a078-621e80c2-a226-410e-a435-b737559d2e16',
 };
 
 export type Plan = {

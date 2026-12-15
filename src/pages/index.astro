@@ -6,7 +6,7 @@ import PhoneDemo from '../components/PhoneDemo.astro';
 import Mock from '../components/Mock.astro';
 import Faq from '../components/Faq.astro';
 import CtaCard from '../components/CtaCard.astro';
-import { SITE, PILOT, PLANS, FAQ, TESTIMONIALS } from '../config';
+import { SITE, PILOT, OFFER, FAQ, TESTIMONIALS } from '../config';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -40,7 +40,7 @@ const steps = [
 const whyUs = [
   { t: 'Done for you', d: 'We set it up and keep it running. You don\'t need to be good with computers.' },
   { t: 'No contract', d: 'Month to month. If it works, you\'ll stay. If not, cancel anytime.' },
-  { t: 'Free to try', d: 'Try it free for 14 days on either plan before you pay anything.' },
+  { t: 'Free to try', d: 'Try it free for 14 days before you pay anything.' },
   { t: 'Straight answers', d: 'We tell you what we\'ll do and then do it. No marketing fluff.' },
 ];
 ---
@@ -210,21 +210,14 @@ const whyUs = [
   <section class="wrap py-24 md:py-32">
     <div class="text-center">
       <p class="eyebrow">Pricing</p>
-      <h2 class="mt-4 text-4xl md:text-[3.25rem]">Two plans. <span class="fade-tail">Website included.</span></h2>
+      <h2 class="mt-4 text-4xl md:text-[3.25rem]">One plan. <span class="fade-tail">Everything included.</span></h2>
     </div>
-    <div class="mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-2">
-      {PLANS.map((p, i) => (
-        <a href="/pricing" class={`card spot group block p-7 transition-transform duration-300 hover:-translate-y-1`}>
-          <div class="flex items-center justify-between">
-            <p class="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-muted">{p.name}</p>
-            {p.featured && <span class="chip bg-accent text-on-accent">Recommended</span>}
-          </div>
-          <p class="mt-4"><span class="text-5xl font-semibold tracking-[-0.04em]">${p.price}</span> <span class="text-muted">/ month</span></p>
-          <p class="mt-3 text-muted">{p.pitch}</p>
-          <p class="mt-6 inline-flex items-center gap-1.5 text-[0.95rem] font-medium">Compare plans <span class="transition-transform group-hover:translate-x-1">→</span></p>
-        </a>
-      ))}
-    </div>
+    <a href="/pricing" class="card spot group mx-auto mt-12 block max-w-xl p-7 transition-transform duration-300 hover:-translate-y-1">
+      <p class="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-muted">{OFFER.name}</p>
+      <p class="mt-4"><span class="text-5xl font-semibold tracking-[-0.04em]">${OFFER.price}</span> <span class="text-muted">/ month</span></p>
+      <p class="mt-3 text-muted">{OFFER.pitch}</p>
+      <p class="mt-6 inline-flex items-center gap-1.5 text-[0.95rem] font-medium">See what's included <span class="transition-transform group-hover:translate-x-1">→</span></p>
+    </a>
   </section>
 
   {TESTIMONIALS.length > 0 && (

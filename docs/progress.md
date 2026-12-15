@@ -11,7 +11,7 @@
 - /book, calendar slot, callback form and /thanks parked in `src/parked/` (tag `pre-a2p-forms`)
 
 ## Decisions
-- Website is included in both plans; "Recommended" badge, not "Most popular"
+- One $297 offer with everything included (website, text-back, reviews, reminders, Review kickstart)
 - Contact is now the chat bubble, phone and email; no booking page for the A2P review
 - Legal template wording is kept as-is; only merge fields were filled
 - Liquid Glass loads on page load even though it costs mobile performance (user's choice)

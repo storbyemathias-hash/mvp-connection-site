@@ -14,7 +14,7 @@ Copy is plain American English; the user speaks Norwegian in chat.
 - @astrojs/sitemap. Deploy target: Cloudflare Pages or Netlify (see README.md)
 
 ## Structure
-- `src/config.ts` – ALL editable content: SITE info, PILOT, PLANS, COMPARE, FAQ, TESTIMONIALS, GHL slots, Plausible domain
+- `src/config.ts` – ALL editable content: SITE info, PILOT, OFFER, HOW_IT_PAYS, FAQ, TESTIMONIALS, GHL slots, Plausible domain
 - `src/pages/` – index, services (was /features, 301 redirect), pricing, about, contact, privacy, terms (legal text = owner's templates, keep wording)
 - `src/layouts/` – `Base.astro` (header, footer, mobile call button, GHL chat script, global scripts), `Legal.astro`
 - `src/components/` – PhoneDemo, Mock, ChromeLogo3D, FeaturesHeroLogo + `liquid-glass-logo*` (ReactDrops, keep verbatim), Faq, CtaCard, Beams
@@ -32,7 +32,7 @@ Copy is plain American English; the user speaks Norwegian in chat.
   step numbers, pricing checks, Recommended badge, focus ring. Never large backgrounds or body text; max 1–2 orange things in view.
 - Orange-duplicate logic (`.cta-dup`, `data-main-cta`, `mainCta` prop) is still in Base/global.css but unused since /book was parked.
 - Secondary buttons: `btn-dark`. Mockup status chips: ok green, wait amber, miss neutral grey (no red).
-- Website is included in both plans (Recovery $197, Growth $297 featured). There is no "Answer" plan.
+- One offer only: $297/month, everything included (website + chat, missed-call text-back, review requests, past-customer reminders, Review kickstart). No tiers, no comparison table.
 - Glass effect only on the floating header and mobile bottom bar (Apple design skill rules).
 - Respect prefers-reduced-motion / prefers-contrast; visible focus ring; body text 17px; contrast AA or better.
 - A2P 10DLC: business is Storbye MVP Connection (sole proprietorship, Norway, org. no. 938 893 586). Don't rewrite legal commitments without the owner.

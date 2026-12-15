@@ -21,7 +21,7 @@ export const SITE = {
 export const PILOT = {
   headline: 'Free 14-day trial',
   // TODO(fill-in): confirm the exact trial terms you want to promise.
-  detail: 'Try either plan free for 14 days. We do the setup.',
+  detail: 'Try it free for 14 days. We do the setup.',
 };
 
 /** Analytics: Plausible. Leave empty to disable (e.g. while building). */
@@ -41,49 +41,63 @@ export type Plan = {
   price: number;
   pitch: string;
   features: string[];
-  featured?: boolean;
 };
 
-// TODO(fill-in): confirm what each plan includes. The website is included in both.
-export const PLANS: Plan[] = [
-  {
-    name: 'Recovery',
-    price: 197,
-    pitch: 'A website plus an automatic text every time you miss a call.',
-    features: [
-      'A website for your shop, built and hosted by us',
-      'Miss a call? The caller gets a text in seconds',
-      'Texts written the way you talk',
-      'Customer messages sent to your phone',
-      'We do the setup',
-    ],
-  },
-  {
-    name: 'Growth',
-    price: 297,
-    pitch: 'Everything in Recovery, plus more Google reviews and more repeat jobs.',
-    features: [
-      'Everything in Recovery',
-      'We ask every customer for a Google review',
-      'Reminders that bring past customers back',
-      'A chat on your website that collects job details',
-      'Priority support',
-    ],
-    featured: true,
-  },
-];
+/** The one offer. Everything is in it. */
+// TODO(fill-in): confirm the offer wording.
+export const OFFER: Plan = {
+  name: 'Everything included',
+  price: 297,
+  pitch: 'Your website plus automatic texts that win you more calls, more reviews and more repeat jobs.',
+  features: [
+    'A website for your shop, built and hosted by us',
+    'Missed-call text-back',
+    'Automatic Google review requests',
+    'Reminders that bring past customers back',
+    'Review kickstart for your past customers',
+  ],
+};
 
-/** Rows for the plan comparison table on /pricing. */
-export const COMPARE: { row: string; recovery: boolean | string; growth: boolean | string }[] = [
-  { row: 'Website for your shop', recovery: true, growth: true },
-  { row: 'Automatic text when you miss a call', recovery: true, growth: true },
-  { row: 'Texts written the way you talk', recovery: true, growth: true },
-  { row: 'Customer messages sent to your phone', recovery: true, growth: true },
-  { row: 'Google review requests', recovery: false, growth: true },
-  { row: 'Repeat-customer reminders', recovery: false, growth: true },
-  { row: 'Chat on your website', recovery: false, growth: true },
-  { row: 'Setup', recovery: 'Included', growth: 'Included' },
-  { row: 'Support', recovery: 'Standard', growth: 'Priority' },
+/** "How does this get you more business?" on /pricing. One row per thing in the offer. */
+export const HOW_IT_PAYS: {
+  name: string; title: string; what: string; win: string;
+  mock: 'website' | 'textback' | 'reviews' | 'followup' | 'kickstart';
+}[] = [
+  {
+    name: 'Website',
+    title: 'People find you and call',
+    what: 'A clean, fast site with a big call button and a chat. We build it, host it and keep it running.',
+    win: 'More people who find you actually pick up the phone.',
+    mock: 'website',
+  },
+  {
+    name: 'Missed-call text-back',
+    title: 'Missed calls stop walking away',
+    what: 'Can\'t pick up? The caller gets a text from your shop in seconds, so they wait for you instead of calling the next guy.',
+    win: 'Jobs you used to lose to voicemail come back to you.',
+    mock: 'textback',
+  },
+  {
+    name: 'Google review requests',
+    title: 'Every job turns into a review',
+    what: 'After each job, your customer gets a friendly text asking for a Google review, plus a few polite nudges. It stops when they leave one.',
+    win: 'More stars on Google means more people pick you.',
+    mock: 'reviews',
+  },
+  {
+    name: 'Past-customer reminders',
+    title: 'Old customers book again',
+    what: 'When it\'s time for a tune-up, a flush or a check-up, your past customers get a reminder text from you.',
+    win: 'Repeat jobs without paying for ads.',
+    mock: 'followup',
+  },
+  {
+    name: 'Review kickstart',
+    title: 'A pile of reviews, fast',
+    what: 'Got a list of past customers? We text them once and ask for a review on the jobs you already did.',
+    win: 'Your Google profile gets a boost in week one, not month six.',
+    mock: 'kickstart',
+  },
 ];
 
 /**
@@ -96,7 +110,7 @@ export const TESTIMONIALS: { quote: string; name: string; company: string; city:
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'So what am I actually paying for?',
-    a: 'A website for your shop, plus automatic customer texts: a text back when you miss a call, a Google review request after each job, and reminders that bring past customers back. We set it all up and keep it running for one monthly price.',
+    a: 'A website for your shop, plus automatic customer texts: a text back when you miss a call, a Google review request after each job, reminders that bring past customers back, and a one-time Review kickstart for your past customers. We set it all up and keep it running for one monthly price.',
   },
   {
     q: 'When will I see it working?',
@@ -112,11 +126,15 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Is the website really included?',
-    a: 'Yes. Both plans include a fast, phone-friendly website for your shop. We build it, host it and keep it running. Growth adds a chat on the site that collects job details for you.',
+    a: 'Yes. It comes with a fast, phone-friendly website for your shop, with a chat that collects job details for you. We build it, host it and keep it running.',
+  },
+  {
+    q: 'What is Review kickstart?',
+    a: 'If you have a list of past customers, we send them one text asking for a Google review on the job you already did. Only people who were your customers, and every text lets them reply STOP.',
   },
   {
     q: 'How does the free trial work?',
-    a: 'You get 14 days on either plan at no cost. We set everything up first, so the 14 days are real use, not setup time. Keep it or cancel before the trial ends.',
+    a: 'You get 14 days at no cost. We set everything up first, so the 14 days are real use, not setup time. Keep it or cancel before the trial ends.',
   },
   {
     q: 'Is there a contract?',

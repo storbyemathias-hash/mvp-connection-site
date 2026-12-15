@@ -68,7 +68,7 @@ Search the project for `TODO(fill-in)`.
 - [ ] Create the site in Plausible and set `PLAUSIBLE_DOMAIN`. Optional goal: `Call Click`.
 
 **Content to confirm (I wrote proposals)**
-- [ ] What each plan includes (`PLANS` and `COMPARE`). Answer is removed and the website is in both plans. "Website chat on Growth only" and "Priority support on Growth" are my proposals.
+- [ ] Offer wording (`OFFER` and `HOW_IT_PAYS`). One $297 plan with everything included.
 - [ ] Trial terms (`PILOT.detail`). "Cancel anytime" and "no long-term contract" are in the FAQ.
 - [ ] FAQ answers: keeping their number via call forwarding, no app needed, setup flow
 - [ ] Testimonials stay hidden until you add real ones to `TESTIMONIALS`.

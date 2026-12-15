@@ -3,7 +3,7 @@
  * Small product-UI mockups for the cards (the reference's "screenshots inside cards").
  * All data is illustrative and labeled as an example where it matters.
  */
-interface Props { kind: 'missed' | 'reviews' | 'followup' | 'website' | 'notify' | 'leads'; class?: string }
+interface Props { kind: 'missed' | 'reviews' | 'followup' | 'website' | 'notify' | 'leads' | 'textback' | 'kickstart'; class?: string }
 const { kind, class: cls = '' } = Astro.props;
 const tick = '<path d="m5 12 5 5 9-10"/>';
 ---
@@ -117,6 +117,33 @@ const tick = '<path d="m5 12 5 5 9-10"/>';
           </tbody>
         </table>
       </div>
+    </div>
+  )}
+  {kind === 'textback' && (
+    <div class="p-4">
+      <div class="flex items-center justify-between rounded-lg bg-surface-2 px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+        <span><b class="block font-medium text-text">Missed call</b><span class="text-dim">(555) 010-0142 · 2:14 PM</span></span>
+        <span class="chip chip-miss">Missed</span>
+      </div>
+      <p class="mt-3 text-center text-[0.68rem] uppercase tracking-wide text-dim">4 seconds later</p>
+      <div class="mt-2 ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-text px-3 py-2 text-bg">Hi, it's ABC Plumbing. Sorry we missed your call! What do you need help with?</div>
+      <div class="mt-2 max-w-[80%] rounded-2xl rounded-bl-md bg-surface-3 px-3 py-2 text-text">Water heater is leaking. Can someone come today?</div>
+      <p class="mt-3 text-right"><span class="chip chip-ok">Replied</span></p>
+    </div>
+  )}
+
+  {kind === 'kickstart' && (
+    <div class="p-4">
+      <div class="flex items-center justify-between"><p class="font-semibold text-text">Review kickstart</p><span class="text-[0.7rem] text-dim">Example</span></div>
+      <ul class="mt-3 space-y-2">
+        {[['Linda R.', 'Water heater · March', 'ok', 'Reviewed'], ['Tom B.', 'AC repair · June', 'ok', 'Reviewed'], ['Sarah K.', 'Drain clog · August', 'wait', 'Sent'], ['Dave M.', 'Furnace · January', 'wait', 'Sent']].map(([n, j, c, s]) => (
+          <li class="flex items-center justify-between rounded-lg bg-surface-2 px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--color-line)]">
+            <span><b class="block font-medium text-text">{n}</b><span class="text-dim">{j}</span></span>
+            <span class={`chip chip-${c}`}>{s}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-3 text-dim">Past customers, one text each.</p>
     </div>
   )}
 </div>

@@ -1,0 +1,119 @@
+---
+/* Bare layout for the /review pages: logo bar, one black card, a progress bar.
+   No header, footer or chat bubble, so the customer only sees the question. */
+import '../styles/global.css';
+import { SITE, PLAUSIBLE_DOMAIN } from '../config';
+import LogoMark from '../components/LogoMark.astro';
+
+interface Props {
+  title: string;
+  /** 0-100, the step the customer is on. */
+  progress: number;
+}
+const { title, progress } = Astro.props;
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{`${title} | ${SITE.name}`}</title>
+    <meta name="description" content={`Tell ${SITE.name} how we did.`} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {PLAUSIBLE_DOMAIN && <script defer data-domain={PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.outbound-links.js"></script>}
+  </head>
+  <body class="min-h-dvh bg-bg">
+    <header class="flex h-16 items-center justify-center bg-black shadow-[0_1px_0_var(--color-line)]">
+      <a href="/" class="flex items-center gap-2.5 text-text" aria-label={`${SITE.name} home`}>
+        <LogoMark class="h-7 w-7" title="" />
+        <span class="font-semibold tracking-tight">{SITE.name}</span>
+      </a>
+    </header>
+
+    <main class="mx-auto w-full max-w-[38rem] px-4 pb-16 pt-8 md:pt-14">
+      <div class="review-card">
+        <slot />
+      </div>
+
+      <div class="review-progress mt-5" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}>
+        <div class="review-progress-fill" style={`width:${Math.max(progress, 14)}%`}><span>{progress}%</span></div>
+      </div>
+
+      <slot name="below" />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  .review-card {
+    background: #000;
+    border-radius: 0.9rem;
+    box-shadow: 0 0 0 1.5px #f1f1f2, 0 30px 80px -30px rgb(0 0 0 / .8);
+    padding: 1.75rem 1rem 1rem;
+  }
+  @media (min-width: 640px) { .review-card { padding: 2.25rem 1.5rem 1.25rem; } }
+  .review-card h1 {
+    text-align: center;
+    font-size: clamp(1.6rem, 5vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  /* The white box inside the black card */
+  .review-box {
+    margin: 1.5rem auto 0;
+    max-width: 28rem;
+    background: #fff;
+    color: #111113;
+    color-scheme: light;
+    border-radius: 0.25rem;
+    padding: 1.4rem 1.25rem 1.6rem;
+  }
+  .review-box :focus-visible { outline-offset: 2px; }
+  /* Dark bar under the white box, button on the right */
+  .review-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    background: var(--color-surface-2);
+    border-radius: 0.4rem;
+    padding: 0.4rem;
+  }
+  .review-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 0.4rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    transition: background-color .15s;
+  }
+  .review-next:hover { background: var(--color-surface-3); }
+  .review-next:disabled { opacity: .6; cursor: wait; }
+  .review-progress {
+    height: 1.6rem;
+    border-radius: 999px;
+    background: var(--color-line-2);
+    overflow: hidden;
+  }
+  .review-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #f1f1f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #050505;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: width .5s ease;
+  }
+  @media (prefers-reduced-motion: reduce) { .review-progress-fill { transition: none; } }
+  .review-status { font-size: 0.9rem; font-weight: 500; }
+</style>

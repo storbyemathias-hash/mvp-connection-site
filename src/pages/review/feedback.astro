@@ -1,0 +1,89 @@
+---
+/* Step 2 for 1-4 stars: private feedback form. Posts to REVIEW.feedbackWebhookUrl (GHL),
+   or opens an email to SITE.email when no webhook is set. */
+import ReviewFunnel from '../../layouts/ReviewFunnel.astro';
+import { SITE, REVIEW } from '../../config';
+
+const field = 'w-full rounded-md bg-[#f2f2f4] px-4 py-3 text-[1rem] text-[#111113] shadow-[inset_0_0_0_1px_#e2e2e6] placeholder:text-[#6c6c72] focus:shadow-[inset_0_0_0_1.5px_#111113] focus:outline-none';
+const label = 'mb-1.5 block text-[0.9rem] font-semibold';
+---
+<ReviewFunnel title="Tell us what went wrong" progress={50}>
+  <form id="feedback-form" data-webhook={REVIEW.feedbackWebhookUrl} data-email={SITE.email} novalidate>
+    <h1>How would you rate us?</h1>
+
+    <div class="review-box">
+      <div id="fb-fields">
+        <h2 class="text-[1.45rem] font-bold leading-tight tracking-tight">Sorry to hear that you're not satisfied.</h2>
+        <p class="mt-1.5 text-[0.95rem] leading-snug text-[#3a3a40]">Please give us your feedback and we'll do our best to improve.</p>
+        <hr class="my-5 border-[#e2e2e6]" />
+
+        <div class="grid gap-5">
+          <div><label class={label} for="fb-name">Name (optional)</label><input class={field} id="fb-name" name="name" autocomplete="name" placeholder="Name" /></div>
+          <div><label class={label} for="fb-email">Email (optional)</label><input class={field} id="fb-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" /></div>
+          <div><label class={label} for="fb-text">Your feedback (What can we do better?)</label><textarea class={`${field} min-h-28 resize-y`} id="fb-text" name="feedback" required placeholder="Your feedback"></textarea></div>
+        </div>
+      </div>
+
+      <div id="fb-thanks" hidden>
+        <h2 class="text-[1.45rem] font-bold leading-tight tracking-tight">Thanks for telling us.</h2>
+        <p class="mt-2 text-[0.95rem] leading-snug text-[#3a3a40]">We read every message ourselves. If you left your email, we'll get back to you. In a hurry? Call <a class="font-semibold underline" href={`tel:${SITE.phoneHref}`} data-goal="Call Click">{SITE.phoneDisplay}</a>.</p>
+      </div>
+    </div>
+
+    <div class="review-actions">
+      <p class="review-status mr-auto pl-3 text-muted" role="status" aria-live="polite"></p>
+      <button type="submit" class="review-next" data-goal="Review Feedback Submit">Submit</button>
+    </div>
+  </form>
+
+  {REVIEW.googleReviewUrl && (
+    <p slot="below" class="mt-6 text-center text-[0.9rem] text-muted">
+      Rather post a public review? <a class="link underline" href={REVIEW.googleReviewUrl}>Leave one on Google</a>
+    </p>
+  )}
+</ReviewFunnel>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#feedback-form')!;
+  const status = form.querySelector<HTMLElement>('.review-status')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const rating = Number(new URLSearchParams(location.search).get('rating')) || null;
+
+  function done() {
+    form.querySelector<HTMLElement>('#fb-fields')!.hidden = true;
+    form.querySelector<HTMLElement>('#fb-thanks')!.hidden = false;
+    form.querySelector('.review-actions')!.remove();
+    const bar = document.querySelector<HTMLElement>('.review-progress')!;
+    bar.setAttribute('aria-valuenow', '100');
+    const fill = bar.querySelector<HTMLElement>('.review-progress-fill')!;
+    fill.style.width = '100%';
+    fill.querySelector('span')!.textContent = '100%';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (!data.feedback?.trim()) { status.textContent = 'Tell us what happened first.'; form.querySelector<HTMLElement>('#fb-text')!.focus(); return; }
+    (window as any).plausible?.('Review Feedback', { props: { rating: rating ?? 'none' } });
+
+    const url = form.dataset.webhook;
+    if (!url) {
+      const body = `Rating: ${rating ?? '-'} stars\nName: ${data.name || '-'}\nEmail: ${data.email || '-'}\n\n${data.feedback}`;
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Customer feedback')}&body=${encodeURIComponent(body)}`;
+      done();
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      await fetch(url, {
+        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ ...data, rating, page: location.pathname, submitted_at: new Date().toISOString() }),
+      });
+      done();
+    } catch {
+      button.disabled = false;
+      status.textContent = "Couldn't send. Please try again.";
+    }
+  });
+</script>

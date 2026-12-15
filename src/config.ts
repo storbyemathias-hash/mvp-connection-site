@@ -36,6 +36,18 @@ export const GHL = {
   calendarUrl: 'https://api.leadconnectorhq.com/widget/booking/XBSMQxZeXYCFWjTMgpwK',
 };
 
+/** /review: star rating page we text to customers after a job. */
+export const REVIEW = {
+  // 5 stars go here. In Google Business Profile: "Ask for reviews" > copy the link
+  // (looks like https://g.page/r/XXXX/review).
+  // TODO(fill-in): your Google review link.
+  googleReviewUrl: '',
+  // 1-4 stars: the feedback form posts JSON here. In GHL: Automation > Workflows >
+  // trigger "Inbound Webhook" > copy the URL. Empty = the form opens an email to SITE.email instead.
+  // TODO(fill-in): GHL webhook URL for feedback.
+  feedbackWebhookUrl: '',
+};
+
 export type Plan = {
   name: string;
   price: number;

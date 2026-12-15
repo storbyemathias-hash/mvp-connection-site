@@ -33,7 +33,7 @@ export const PLAUSIBLE_DOMAIN = '';
 export const GHL = {
   // Demo call calendar. In GHL: Calendars > the demo calendar > Share > copy the
   // booking link (looks like https://api.leadconnectorhq.com/widget/booking/XXXX). Shown on /book.
-  calendarUrl: 'https://api.leadconnectorhq.com/widget/booking/Yrsx54KGT4VHj3mj54Nf',
+  calendarUrl: 'https://api.leadconnectorhq.com/widget/booking/XBSMQxZeXYCFWjTMgpwK',
 };
 
 export type Plan = {

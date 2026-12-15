@@ -22,8 +22,8 @@ const tick = '<path d="m5 12 5 5 9-10"/>';
       <div class="card min-h-[40rem] overflow-hidden p-2 md:p-3">
         {GHL.calendarUrl ? (
           <>
-            <iframe src={GHL.calendarUrl} title="Pick a time for your demo call" class="block min-h-[40rem] w-full rounded-xl border-0 bg-white" scrolling="no" id="ghl-demo-calendar"></iframe>
-            <script is:inline src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+            <iframe src={GHL.calendarUrl} title="Pick a time for your demo call" class="block min-h-[40rem] w-full rounded-xl border-0 bg-white" scrolling="no" allow="payment" id={`${GHL.calendarUrl.split("/").pop()}_1797342314542`}></iframe>
+            <script is:inline src="https://api.leadconnectorhq.com/js/form_embed.js" type="text/javascript"></script>
           </>
         ) : (
           <div class="placeholder-slot m-2">

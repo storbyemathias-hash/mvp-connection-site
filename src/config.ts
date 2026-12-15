@@ -81,7 +81,7 @@ export const HOW_IT_PAYS: {
     name: 'Google review requests',
     title: 'Every job turns into a review',
     what: 'After each job, your customer gets a friendly text asking for a Google review, plus a few polite nudges. It stops when they leave one.',
-    win: 'More stars on Google means more people pick you.',
+    win: 'More reviews help you rank higher on Google, so more people see you and pick you.',
     mock: 'reviews',
   },
   {

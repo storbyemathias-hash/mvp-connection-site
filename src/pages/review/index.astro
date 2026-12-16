@@ -1,0 +1,56 @@
+---
+/* Step 1: star rating. 5 stars go to Google, 1-4 stars go to /review/feedback. */
+import ReviewFunnel from '../../layouts/ReviewFunnel.astro';
+import { REVIEW } from '../../config';
+
+const options = [5, 4, 3, 2, 1];
+const star = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z';
+---
+<ReviewFunnel title="How would you rate us?" progress={0}>
+  <form id="rate-form" data-google={REVIEW.googleReviewUrl} novalidate>
+    <h1>How would you rate us?</h1>
+
+    <fieldset class="review-box">
+      <legend class="float-left mb-3 w-full text-[0.95rem] font-semibold">Rate us <span aria-hidden="true">*</span></legend>
+      <div class="clear-both grid gap-1">
+        {options.map((n) => (
+          <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1.5 hover:bg-[#f2f2f4]">
+            <input type="radio" name="rating" value={n} required class="h-[1.15rem] w-[1.15rem] shrink-0 accent-[#111113]" />
+            <span class="flex gap-0.5 text-accent" aria-hidden="true">
+              {Array.from({ length: n }, () => (
+                <svg class="h-[1.15rem] w-[1.15rem]" viewBox="0 0 24 24" fill="currentColor" stroke="#9a5a00" stroke-width=".6" stroke-linejoin="round"><path d={star} /></svg>
+              ))}
+            </span>
+            <span class="text-[0.95rem] font-medium">({n} {n === 1 ? 'Star' : 'Stars'})</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="review-actions">
+      <p class="review-status mr-auto pl-3 text-muted" role="status" aria-live="polite"></p>
+      <button type="submit" class="review-next" data-goal="Review Next">
+        Next <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z" /></svg>
+      </button>
+    </div>
+  </form>
+</ReviewFunnel>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#rate-form')!;
+  const status = form.querySelector<HTMLElement>('.review-status')!;
+  form.addEventListener('change', () => { status.textContent = ''; });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const rating = Number(new FormData(form).get('rating'));
+    if (!rating) { status.textContent = 'Pick a star rating first.'; return; }
+    (window as any).plausible?.('Review Rating', { props: { rating } });
+    if (rating === 5) {
+      const google = form.dataset.google;
+      if (!google) { status.textContent = 'Thanks! (Google review link not added yet.)'; return; }
+      location.href = google;
+    } else {
+      location.href = `/review/feedback?rating=${rating}`;
+    }
+  });
+</script>

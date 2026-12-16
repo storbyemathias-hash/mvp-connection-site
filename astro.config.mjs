@@ -7,6 +7,6 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://mvpconnection.co',
   // React is used only for the Liquid Glass Logo island on /services.
-  integrations: [react(), sitemap({ filter: (page) => !page.includes('/thanks') })],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/thanks') && !page.includes('/review') })],
   vite: { plugins: [tailwindcss()] },
 });
